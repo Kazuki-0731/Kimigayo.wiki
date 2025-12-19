@@ -1,2 +1,0 @@
-Kimigayo OSについて
-
