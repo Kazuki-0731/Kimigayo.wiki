@@ -128,15 +128,97 @@ all:
 	$(CC) $(CFLAGS) main.c
 ```
 
+**使用シチュエーション：**
+
+1. **後から変更される可能性がある変数を参照する場合**
+   ```makefile
+   # CFLAGSは後から追加される可能性がある
+   CFLAGS = -O2
+   ALL_FLAGS = $(CFLAGS) -Wall
+
+   # 後でCFLAGSに追加
+   CFLAGS += -DDEBUG
+
+   # ALL_FLAGSは使用時に展開されるため、-DDEBUGも含まれる
+   # 結果: ALL_FLAGS = -O2 -DDEBUG -Wall
+   ```
+
+2. **条件分岐で値が変わる変数**
+   ```makefile
+   ARCH = x86_64
+
+   # ARCHの値に応じてCCが決まる（遅延評価が必要）
+   ifeq ($(ARCH),arm64)
+       CC = aarch64-linux-gnu-gcc
+   else
+       CC = gcc
+   endif
+
+   # CCはターゲット実行時に正しい値に展開される
+   build:
+   	$(CC) main.c
+   ```
+
+3. **再帰的な定義**
+   ```makefile
+   # パスを段階的に構築
+   INSTALL_DIR = /usr/local
+   BIN_DIR = $(INSTALL_DIR)/bin
+   LIB_DIR = $(INSTALL_DIR)/lib
+
+   # INSTALL_DIRを変更すれば全体に反映される
+   ```
+
 #### 即時展開変数 (`:=`)
 
-```bash
+```makefile
 CC := gcc
 CFLAGS := -O2 -Wall
 
 # 定義時に即座に展開される
 COMPILE := $(CC) $(CFLAGS)
 ```
+
+**使用シチュエーション：**
+
+1. **シェルコマンドの実行結果をキャッシュする場合**
+   ```makefile
+   # ビルド時刻を1回だけ取得（パフォーマンス向上）
+   BUILD_DATE := $(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
+   GIT_COMMIT := $(shell git rev-parse --short HEAD)
+
+   # 再帰展開だと毎回シェルコマンドが実行されて遅い
+   # BUILD_DATE = $(shell date ...)  # ❌ 使用のたびに実行される
+   ```
+
+2. **変数の値を固定したい場合**
+   ```makefile
+   # 現在のCFLAGSの値をスナップショット
+   BASE_CFLAGS := $(CFLAGS)
+
+   # CFLAGSに追加
+   CFLAGS += -DDEBUG
+
+   # BASE_CFLAGSは元の値のまま（-DDEBUGを含まない）
+   ```
+
+3. **無限ループを避ける場合**
+   ```makefile
+   # ❌ 再帰展開だと無限ループ
+   # PATH = $(PATH):/usr/local/bin  # 危険！
+
+   # ✅ 即時展開なら安全
+   PATH := $(PATH):/usr/local/bin
+   ```
+
+4. **複雑な計算結果を1回だけ実行**
+   ```makefile
+   # ファイル一覧を1回だけ取得
+   SRC_FILES := $(shell find src -name "*.c")
+   OBJ_FILES := $(SRC_FILES:.c=.o)
+
+   # 再帰展開だとターゲットごとにfindが実行されて非効率
+   ```
 
 #### 追加代入 (`+=`)
 
