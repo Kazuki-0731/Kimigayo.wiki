@@ -47,6 +47,7 @@ Kimigayo OSは、Alpine Linuxの設計思想を受け継いだ軽量・高速・
 
 - **[[Build-System]]** - ビルドシステムの仕組み（エスケープ処理、Makefile、リンク方式）
 - **[[Cross-Compilation]]** - クロスコンパイル環境の構築とマルチアーキテクチャ対応
+- **[[Commit-Message-Guide]]** - コミットメッセージ規約とCHANGELOG自動生成
 
 ### セキュリティ
 
