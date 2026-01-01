@@ -10,8 +10,6 @@ musl libcは、Kimigayo OSの**標準Cライブラリ**として採用されて�
 ┌─────────────────────────────────────────┐
 │         ユーザーアプリケーション          │
 ├─────────────────────────────────────────┤
-│    パッケージマネージャ (isn)            │
-├─────────────────────────────────────────┤
 │    コアユーティリティ (BusyBox)          │
 ├─────────────────────────────────────────┤
 │    Initシステム (OpenRC)                 │
@@ -19,6 +17,8 @@ musl libcは、Kimigayo OSの**標準Cライブラリ**として採用されて�
 │    Cライブラリ (musl libc) ← ここ        │
 ├─────────────────────────────────────────┤
 │    Linuxカーネル (強化版)                │
+├─────────────────────────────────────────┤
+│    ハードウェア                          │
 └─────────────────────────────────────────┘
 ```
 
@@ -422,10 +422,10 @@ CFLAGS+="-fprofile-use"
 
 - [musl libc公式サイト](https://musl.libc.org/)
 - [musl wiki](https://wiki.musl-libc.org/)
-- [Kimigayo OS: BusyBox](BusyBox.md)
-- [Kimigayo OS: カーネル](Kernel.md)
-- [Kimigayo OS: クロスコンパイル](Cross-Compilation.md)
-- [Kimigayo OS: セキュリティ](Security.md)
+- [Kimigayo OS: BusyBox](BusyBox)
+- [Kimigayo OS: カーネル](Kernel)
+- [Kimigayo OS: クロスコンパイル](Cross-Compilation)
+- [Kimigayo OS: セキュリティ](Security)
 
 ## 更新履歴
 

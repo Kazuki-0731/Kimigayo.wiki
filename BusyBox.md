@@ -10,13 +10,15 @@ BusyBoxは、Kimigayo OSの**コアユーティリティ**として採用され�
 ┌─────────────────────────────────────────┐
 │         ユーザーアプリケーション          │
 ├─────────────────────────────────────────┤
-│    パッケージマネージャ (isn)            │
-├─────────────────────────────────────────┤
 │    コアユーティリティ (BusyBox) ← ここ   │
 ├─────────────────────────────────────────┤
 │    Initシステム (OpenRC)                 │
 ├─────────────────────────────────────────┤
 │    Cライブラリ (musl libc)               │
+├─────────────────────────────────────────┤
+│    Linuxカーネル (強化版)                │
+├─────────────────────────────────────────┤
+│    ハードウェア                          │
 └─────────────────────────────────────────┘
 ```
 
@@ -301,9 +303,9 @@ CFLAGS+="-march=x86-64 -mtune=generic"
 
 - [BusyBox公式サイト](https://busybox.net/)
 - [BusyBox GitHub Mirror](https://github.com/mirror/busybox)
-- [Kimigayo OS: musl libc](musl.md)
-- [Kimigayo OS: クロスコンパイル](Cross-Compilation.md)
-- [Kimigayo OS: セキュリティ](Security.md)
+- [Kimigayo OS: musl libc](musl-libc)
+- [Kimigayo OS: クロスコンパイル](Cross-Compilation)
+- [Kimigayo OS: セキュリティ](Security)
 
 ## 更新履歴
 

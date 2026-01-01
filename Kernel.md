@@ -10,8 +10,6 @@ Kimigayo OSは、**セキュリティ強化されたLinuxカーネル**を基盤
 ┌─────────────────────────────────────────┐
 │         ユーザーアプリケーション          │
 ├─────────────────────────────────────────┤
-│    パッケージマネージャ (isn)            │
-├─────────────────────────────────────────┤
 │    コアユーティリティ (BusyBox)          │
 ├─────────────────────────────────────────┤
 │    Initシステム (OpenRC)                 │
@@ -104,6 +102,9 @@ kernel.kexec_load_disabled = 1
 ```bash
 # src/kernel/patches/
 0001-security-hardening.patch  # セキュリティ強化パッチ
+0002-disable-retpoline-realmode.patch  # x86_64 GCC 15互換性パッチ
+0003-efi-stub-std-gnu11.patch  # x86_64 GCC 15互換性パッチ
+0004-x86-boot-compressed-std-gnu11.patch  # x86_64 GCC 15互換性パッチ
 ```
 
 将来的に追加予定のパッチ：
@@ -500,11 +501,13 @@ cd byte-unixbench/UnixBench
 
 - [Linux Kernel公式サイト](https://www.kernel.org/)
 - [Linux Kernelドキュメント](https://www.kernel.org/doc/html/latest/)
-- [Kimigayo OS: musl libc](musl-libc.md)
-- [Kimigayo OS: BusyBox](BusyBox.md)
-- [Kimigayo OS: セキュリティ](Security.md)
-- [Kimigayo OS: クロスコンパイル](Cross-Compilation.md)
+- [Kimigayo OS: musl libc](musl-libc)
+- [Kimigayo OS: BusyBox](BusyBox)
+- [Kimigayo OS: セキュリティ](Security)
+- [Kimigayo OS: クロスコンパイル](Cross-Compilation)
+- [Kimigayo OS: x86_64 Build Fix](x86_64-Build-Fix)
 
 ## 更新履歴
 
+- **2025-12-20**: x86_64 GCC 15互換性パッチ情報追加
 - **2025-12-19**: 初版作成、カーネルビルドとセキュリティ設定の詳細を記載
