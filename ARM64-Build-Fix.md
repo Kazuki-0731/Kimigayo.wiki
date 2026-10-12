@@ -1,5 +1,12 @@
 # ARM64ビルド修正ガイド
 
+> **当時の記録です（更新していません）。** 書かれている版・パッチ・手順は当時のもので、現在とは違います
+> （カーネルは 6.18 系になり、この修正用のパッチは 2026-10-09 に不要になって削除、`-Wno-error` も外しました。
+> BusyBox は v3.0.2 から動的リンクです）。現在の手順は
+> [ビルドガイド](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/developer/BUILD_GUIDE.md) と
+> [docs/troubleshooting/](https://github.com/Kazuki-0731/Kimigayo/tree/main/docs/troubleshooting) を見てください。
+
+
 このページでは、Kimigayo OSのARM64（aarch64）アーキテクチャビルド修正（PR #19）について解説します。
 
 ## 目次

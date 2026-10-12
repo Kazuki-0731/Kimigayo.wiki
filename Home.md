@@ -1,94 +1,22 @@
 # Kimigayo OS Wiki
 
-**軽量・高速・セキュアなオペレーティングシステム**
+> **ドキュメントの正本はリポジトリの `docs/` です。** この Wiki は案内だけを置いています
+> （以前の内容は古くなっていたため、2026-10-13 に整理しました）。
 
-## 概要
+Kimigayo OS は、Google の distroless と Alpine Linux の設計を組み合わせた、
+パッケージマネージャーを持たないコンテナ向け OS です。成果物は rootfs だけを
+詰めた Docker イメージ（[ishinokazuki/kimigayo-os](https://hub.docker.com/r/ishinokazuki/kimigayo-os)）で、
+カーネルは含みません。
 
-Kimigayo OSは、Google の distroless と Alpine Linux の両方の設計思想をハイブリッド的に組み合わせた軽量・高速・セキュアなコンテナ向けオペレーティングシステムです。パッケージマネージャーを意図的に排除し、不変インフラを徹底することで、最小限のリソースで動作し、コンテナ環境やマイクロサービスアーキテクチャで高いパフォーマンスとセキュリティを実現します。
+- はじめに: [README](https://github.com/Kazuki-0731/Kimigayo/blob/main/README.md)、[クイックスタート](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/user/QUICKSTART.md)
+- 使い方: [Docker 使用ガイド](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/user/DOCKER_USAGE.md)、[examples](https://github.com/Kazuki-0731/Kimigayo/blob/main/examples)
+- 仕様と設計: [SPECIFICATION.md](https://github.com/Kazuki-0731/Kimigayo/blob/main/SPECIFICATION.md)、[ARCHITECTURE.md](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/developer/ARCHITECTURE.md)
+- ビルド: [ビルドガイド](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/developer/BUILD_GUIDE.md)
+- セキュリティ: [SECURITY_POLICY.md](https://github.com/Kazuki-0731/Kimigayo/blob/main/docs/security/SECURITY_POLICY.md)
+- リリースの記録: [CHANGELOG.md](https://github.com/Kazuki-0731/Kimigayo/blob/main/CHANGELOG.md)
 
-### 主な特徴
+## 当時の記録として残しているページ
 
-- 🪶 **軽量性**: ベースイメージ5MB以下の極小フットプリント
-- ⚡ **高速性**: 10秒以下での起動時間、低メモリ消費（128MB最小要件）
-- 🔒 **セキュリティ**: セキュアバイデフォルトの設計、包括的なセキュリティ強化
-- 🧩 **モジュラー性**: 必要な機能のみを選択可能
-- 🔄 **再現可能ビルド**: ビット同一の出力を保証
-- 🌐 **マルチアーキテクチャ**: x86_64をサポート（ARM64およびRISC-Vは開発中）
-
-### アーキテクチャ
-
-```
-┌─────────────────────────────────────────┐
-│         ユーザーアプリケーション          │
-├─────────────────────────────────────────┤
-│    コアユーティリティ (BusyBox)          │
-├─────────────────────────────────────────┤
-│    Initシステム (OpenRC)                 │
-├─────────────────────────────────────────┤
-│    Cライブラリ (musl libc)               │
-├─────────────────────────────────────────┤
-│    Linuxカーネル (強化版)                │
-├─────────────────────────────────────────┤
-│    ハードウェア                          │
-└─────────────────────────────────────────┘
-```
-
-### 設計思想: Distroless + Alpine のハイブリッドアプローチ
-
-Kimigayo OS は、**Google の distroless** と **Alpine Linux** の両方の設計思想を組み合わせたハイブリッドアプローチを採用しています:
-
-#### distroless からの継承
-- **パッケージマネージャーなし**: 実行時のパッケージインストール機能を排除
-- **最小攻撃面**: 不要なツールやライブラリを含まない
-- **不変インフラ**: コンテナイメージのビルド時に全てを決定
-- **超軽量**: 1-3MBの極小イメージサイズ
-
-#### Alpine Linux からの継承
-- **musl libc**: 軽量で高速なCライブラリ
-- **BusyBox**: 基本的なUnixコマンドとシェルを提供（デバッグ可能）
-- **OpenRC**: シンプルで軽量なInitシステム
-- **セキュリティ強化**: コンパイル時・実行時の包括的な保護
-
-この組み合わせにより、**distroless のセキュリティ** と **Alpine の実用性** を両立し、コンテナ環境に最適化されたOSを実現しています。
-
-## Wiki ページ一覧
-
-### コアコンポーネント
-
-- **[[Kernel]]** - セキュリティ強化されたLinuxカーネルの設定とビルド
-- **[[musl-libc]]** - 軽量・高速・セキュアなCライブラリの統合
-- **[[BusyBox]]** - 単一バイナリで提供される多数のUnixコマンド
-
-### 開発・ビルド
-
-- **[[Build-System]]** - ビルドシステムの仕組み（エスケープ処理、Makefile、リンク方式）
-- **[[Cross-Compilation]]** - クロスコンパイル環境の構築とマルチアーキテクチャ対応
-- **[[Commit-Message-Guide]]** - コミットメッセージ規約とCHANGELOG自動生成
-- **[[ARM64-Build-Fix]]** - ARM64ビルド環境のGCC 15互換性修正
-- **[[x86_64-Build-Fix]]** - x86_64ビルド環境のGCC 15互換性修正
-
-### セキュリティ
-
-- **[[Security]]** - セキュリティ機能の詳細、強化設定、ベストプラクティス
-
-## クイックリンク
-
-- [GitHub リポジトリ](https://github.com/Kazuki-0731/Kimigayo)
-- [README](https://github.com/Kazuki-0731/Kimigayo/blob/main/README.md)
-- [貢献ガイド](https://github.com/Kazuki-0731/Kimigayo/blob/main/CONTRIBUTING.md)
-- [開発ガイド](https://github.com/Kazuki-0731/Kimigayo/blob/main/DEVELOPMENT.md)
-
-## はじめに
-
-Kimigayo OSの開発に興味がある方は、以下のドキュメントから始めることをお勧めします：
-
-1. **[[Build-System]]** - ビルドシステムの基礎（エスケープ、Makefile、リンク）を理解する
-2. **[[Kernel]]** - カーネルの設定とセキュリティ機能を理解する
-3. **[[musl-libc]]** - 軽量なCライブラリの利点と統合方法を学ぶ
-4. **[[BusyBox]]** - コアユーティリティの設定とカスタマイズを確認する
-5. **[[Cross-Compilation]]** - マルチアーキテクチャビルド環境を構築する
-6. **[[Security]]** - セキュリティ強化の実装と運用を習得する
-
----
-
-**Made with ❤️ by the Kimigayo OS Team**
+- [[ARM64-Build-Fix]] — 2025-12 の arm64 ビルド修正の記録
+- [x86_64 Build Fix](x86_64‐Build‐Fix) — カーネル 6.6 系を GCC 15 でビルドしたときの記録（6.18 で不要になった）
+- [[Build-System]] — シェルと Makefile のエスケープ・変数展開の解説
